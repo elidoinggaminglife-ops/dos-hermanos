@@ -1,0 +1,105 @@
+/* Taquería Dos Hermanos */
+:root {
+  --rojo: #c4281b; --peltre: #14286e; --peltre-2: #0b1744; --maiz: #f5b82e; --masa: #fff1d6; --tinta: #2b0d08;
+  --rotulo: 'Erica One', 'Arial Black', sans-serif; --texto: 'Familjen Grotesk', 'Segoe UI', sans-serif;
+  --lado: clamp(1.1rem, 3.6vw, 3.6rem); --barra: 4rem;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; font: 500 1.1875rem/1.45 var(--texto); color: var(--masa); background: var(--rojo); overflow-x: clip; }
+h1, h2, h3, p, ul, dl, dd { margin: 0; padding: 0; } ul { list-style: none; }
+a { color: inherit; text-underline-offset: 0.18em; text-decoration-thickness: 2px; } button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--maiz); outline-offset: 3px; box-shadow: 0 0 0 6px var(--tinta); }
+h2 { font: 400 clamp(3rem, 7.4vw, 7rem)/0.92 var(--rotulo); text-wrap: balance; }
+.skip { position: absolute; left: -99rem; z-index: 20; background: var(--maiz); color: var(--tinta); padding: 0.7rem 1.1rem; } .skip:focus { left: 1rem; top: 1rem; }
+#fondo { position: fixed; inset: 0; z-index: -2; background: var(--rojo); }
+#taco { position: fixed; left: 0; top: 0; width: 100%; height: 100vh; height: 100lvh; z-index: 2; pointer-events: none; opacity: 0; }
+.tres #taco { opacity: 1; }
+
+/* nav */
+#nav { position: sticky; top: 0; z-index: 10; height: var(--barra); display: flex; align-items: center; gap: clamp(0.7rem, 2.6vw, 2.4rem); padding: 0 var(--lado); background: url(../images/peltre.svg) var(--peltre); color: var(--masa); border-bottom: 5px solid var(--peltre-2); opacity: 0.999; /* keep: a fully solid bar makes Chrome clip the bottom of the 3D canvas */ }
+.marca { font: 400 1.7rem/1 var(--rotulo); text-decoration: none; margin-right: auto; }
+#nav nav { display: flex; gap: clamp(0.7rem, 2.4vw, 2.1rem); }
+#nav nav a { text-decoration: none; font-weight: 600; padding: 0.45rem 0; border-bottom: 3px solid transparent; white-space: nowrap; }
+#nav nav a:hover, #nav nav a[aria-current] { border-color: var(--maiz); }
+.idioma { display: flex; background: var(--peltre-2); border-radius: 99px; padding: 3px; }
+.idioma button { border: 0; background: none; font-weight: 700; font-size: 1rem; line-height: 1; padding: 0.8rem 1rem; border-radius: 99px; }
+.idioma button[aria-pressed='true'] { background: var(--masa); color: var(--peltre-2); }
+.corto { display: none; }
+
+/* buttons */
+.botones { display: flex; flex-wrap: wrap; gap: 0.7rem; }
+.boton { display: inline-block; border: 3px solid var(--maiz); background: var(--maiz); color: var(--tinta); font: 700 1.1875rem/1.1 var(--texto); text-decoration: none; padding: 0.85rem 1.4rem; border-radius: 99px; transition: background 0.15s, color 0.15s, border-color 0.15s; }
+.boton:hover { background: var(--masa); border-color: var(--masa); }
+.boton.otro { background: none; color: inherit; border-color: currentColor; } .boton.otro:hover { background: var(--masa); border-color: var(--masa); color: var(--tinta); }
+.claro #provecho .boton:not(.otro) { background: var(--tinta); border-color: var(--tinta); color: var(--masa); }
+
+/* home */
+#inicio { position: relative; min-height: calc(100svh - var(--barra)); padding: clamp(1.2rem, 3.4svh, 2.6rem) var(--lado) 2rem; display: flex; flex-direction: column; }
+.nombre { display: block; font: 400 min(15.3vw, 35svh)/0.84 var(--rotulo); white-space: nowrap; }
+.o { display: inline-block; width: 0.76em; height: 0.76em; margin: 0 -0.005em; vertical-align: -0.035em; background: url(../images/tortilla.webp) center / 104%; }
+.tres #inicio .o { background: none; }
+h1 { font-weight: 400; } .tq { display: block; font: 700 clamp(1.4rem, 3vw, 2.8rem)/1.1 var(--texto); margin: 0 0 0.25em 0.06em; }
+.hola { margin-top: auto; padding-top: 1.6rem; max-width: 32rem; position: relative; z-index: 3; }
+.linea { font-size: clamp(1.3rem, 2vw, 1.8rem); line-height: 1.28; font-weight: 600; text-wrap: balance; margin-bottom: 1.4rem; }
+#abierto { margin-top: 1.1rem; font-weight: 600; display: flex; align-items: center; gap: 0.6rem; }
+#abierto::before { content: ''; width: 0.75rem; height: 0.75rem; border-radius: 50%; background: #ffb0a0; } #abierto.si::before { background: #9be36f; }
+.baja { position: absolute; right: var(--lado); bottom: 2rem; z-index: 3; font-weight: 700; background: var(--peltre-2); color: var(--masa); padding: 0.6rem 1.1rem; border-radius: 99px; text-decoration: none; }
+
+/* building the taco */
+.paso h2 { font-size: min(6.3vw, 13svh, 7.4rem); }
+.paso { height: 175vh; padding: 0 var(--lado); }
+.fijo { z-index: 3; position: sticky; top: var(--barra); height: calc(100svh - var(--barra)); width: min(46%, 44rem); display: flex; flex-direction: column; justify-content: center; gap: clamp(1.2rem, 3.4svh, 2.2rem); }
+.elige { display: grid; gap: 0.15rem; }
+.elige button { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: start; border: 0; background: none; padding: 0.35rem 0; text-align: left; opacity: 0.62; transition: opacity 0.2s; }
+.elige b { font: 400 clamp(1.7rem, 3.2vw, 3.1rem)/1 var(--rotulo); border-radius: 0.2em; padding: 0.12em 0.3em 0.16em; margin-left: -0.3em; transition: background 0.2s, color 0.2s; }
+.elige span { font-weight: 600; max-height: 0; overflow: hidden; opacity: 0; transition: max-height 0.3s, opacity 0.3s; }
+.elige button:hover { opacity: 1; }
+.elige [aria-pressed='true'] { opacity: 1; } .elige [aria-pressed='true'] b { background: var(--maiz); color: var(--tinta); } .elige [aria-pressed='true'] span { max-height: 3.4em; opacity: 1; padding-top: 0.35rem; }
+#provecho { color: var(--tinta); } #provecho h2 { font-size: min(7.1vw, 16svh, 8.4rem); } #provecho .linea { margin: 0; }
+
+/* no 3D on this device: a still picture of the taco instead */
+.plano #taco { display: none; }
+.plano .paso { background: url(../images/taco.webp) no-repeat 97% 5.5rem / min(48vw, 86vh); height: calc(100vh - var(--barra)); min-height: 38rem; }
+.plano .fijo { position: static; }
+
+/* menu */
+#menu { position: relative; z-index: 1; background: url(../images/peltre.svg) var(--peltre); border-top: 14px solid var(--peltre-2); border-bottom: 14px solid var(--peltre-2); padding: clamp(3.5rem, 8vw, 7rem) var(--lado); scroll-margin-top: var(--barra); }
+#menu h2 { max-width: 13ch; margin-bottom: clamp(2rem, 5vw, 4.5rem); }
+.carta { columns: 2; column-gap: clamp(2rem, 7vw, 8rem); }
+.carta section { break-inside: avoid; padding-bottom: 2.8rem; }
+.carta h3 { font: 400 clamp(1.8rem, 3vw, 2.7rem)/1 var(--rotulo); color: var(--maiz); margin-bottom: 0.9rem; }
+.carta li { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 1rem; padding: 0.55rem 0; }
+.carta strong { font-size: 1.4rem; line-height: 1.2; } .carta em { font: 700 1.4rem/1.2 var(--texto); color: var(--maiz); } .carta li span { grid-column: 1; color: #dbe3ff; }
+
+/* visit */
+#visita { position: relative; background: var(--maiz); color: var(--tinta); padding: clamp(3.5rem, 8vw, 7rem) var(--lado); display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(1.8rem, 5vw, 5rem); scroll-margin-top: var(--barra); }
+#visita h2 { grid-column: 1 / -1; }
+.mapa { position: relative; min-height: 26rem; border: 12px solid var(--peltre); background: #e8dcc0; } .mapa iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; } .mapa p { display: none; }
+.mapa.sin iframe { display: none; } .mapa.sin { background: linear-gradient(72deg, transparent 46%, #fff 0 52%, transparent 0), linear-gradient(-20deg, transparent 62%, #fff 0 64.5%, transparent 0), linear-gradient(-20deg, transparent 25%, #fff 0 27%, transparent 0), #e8dcc0; }
+.mapa.sin p { display: block; position: absolute; left: 1.1rem; bottom: 1.1rem; max-width: 24ch; background: var(--masa); padding: 0.7rem 0.9rem; font-size: 1rem; line-height: 1.35; }
+.mapa.sin::after { content: ''; position: absolute; left: 50%; top: 50%; width: 3rem; height: 3rem; margin: -1.5rem; background: url(../images/tortilla.webp) center / cover; }
+.datos { display: grid; gap: 1.7rem; align-content: start; } address { font: 700 clamp(1.4rem, 2.1vw, 1.9rem)/1.3 var(--texto); } address a[data-dir] { text-decoration: none; }
+.datos h3 { font: 400 1.9rem/1 var(--rotulo); margin-bottom: 0.5rem; }
+dl div { display: flex; justify-content: space-between; gap: 1rem; padding: 0.3rem 0.8rem; margin: 0 -0.8rem; } dl .hoy { background: var(--tinta); color: var(--masa); font-weight: 700; border-radius: 99px; } dd { white-space: nowrap; }
+.datos .boton:not(.otro) { background: var(--rojo); border-color: var(--rojo); color: #fff; }
+footer { background: var(--rojo); padding: 2.4rem var(--lado) 2rem; overflow: hidden; } footer .nombre { font-size: 10.4vw; }
+
+@media (max-width: 859px), (max-aspect-ratio: 95/100) {
+  .fijo { width: 100%; justify-content: flex-end; padding-bottom: 1.4rem; gap: 0.7rem; }
+  h2, .paso h2, #provecho h2 { font-size: clamp(2.4rem, 11.5vw, 6rem); }
+  .elige b { font-size: clamp(1.45rem, 6.4vw, 3rem); } .elige button { padding: 0.12rem 0; }
+  #menu h2 { font-size: clamp(2.6rem, 11vw, 6rem); }
+  .baja { position: static; align-self: flex-start; margin-top: 1.2rem; }
+  .hola { margin-top: 0; }
+  #visita { grid-template-columns: minmax(0, 1fr); } .mapa { min-height: 22rem; }
+}
+@media (max-width: 859px), (max-aspect-ratio: 95/100) { .plano .paso { background-position: 50% 5rem; background-size: min(92vw, 46vh); } }
+@media (max-width: 760px) { .carta { columns: 1; } }
+@media (max-width: 640px) {
+  :root { --barra: 3.7rem; } body { font-size: 1.0625rem; } #nav { justify-content: space-between; } .marca { display: none; } .largo { display: none; } .corto { display: inline; }
+  .idioma button { padding: 0.8rem 0.75rem; } .boton { padding: 0.8rem 1.15rem; font-size: 1.0625rem; } #nav nav { gap: clamp(0.6rem, 3.6vw, 1rem); }
+}
+@media (min-width: 860px) and (max-height: 720px) { .elige b { font-size: 2.1rem; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } .paso { height: 120vh; } }
+@media (max-width: 380px) { #nav { gap: 0.4rem; padding: 0 0.8rem; } #nav nav a { font-size: 0.94rem; } .idioma button { padding: 0.8rem 0.58rem; } }

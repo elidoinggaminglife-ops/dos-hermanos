@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taquería Dos Hermanos, Conway SC</title>
+<meta name="description" content="Mexican restaurant at 2153 Highway 544 in Conway, South Carolina. Tacos on two tortillas, tortas, plates and seafood.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#14286e">
+<link rel="icon" href="images/tortilla.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Erica+One&family=Familjen+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#menu" data-t="skip">Skip to the menu</a>
+<div id="fondo" aria-hidden="true"></div>
+<canvas id="taco" aria-hidden="true"></canvas>
+
+<header id="nav">
+  <a class="marca" href="#inicio" lang="es">Dos Hermanos</a>
+  <nav>
+    <a href="#carne" data-t="navTaco">Build a taco</a>
+    <a href="#menu" data-t="navMenu">Menu</a>
+    <a href="#visita" data-t="navVisit">Find us</a>
+  </nav>
+  <div class="idioma" role="group" data-t-label="langs" aria-label="Language">
+    <button type="button" data-lang="en" lang="en" aria-pressed="true"><span class="largo">English</span><span class="corto" aria-hidden="true">EN</span></button>
+    <button type="button" data-lang="es" lang="es" aria-pressed="false"><span class="largo">Español</span><span class="corto" aria-hidden="true">ES</span></button>
+  </div>
+</header>
+
+<main>
+  <section id="inicio">
+    <h1 lang="es" aria-label="Taquería Dos Hermanos"><span class="tq" aria-hidden="true">Taquería</span><span class="nombre" aria-hidden="true">D<i class="o"></i>S</span><span class="nombre" aria-hidden="true">HERMAN<i class="o"></i>S</span></h1>
+    <div class="hola">
+      <p class="linea" data-t="heroLine"></p>
+      <p class="botones"><a class="boton" data-tel data-t="call"></a><a class="boton otro" data-dir data-t="directions"></a></p>
+      <p id="abierto"></p>
+    </div>
+    <a class="baja" href="#carne" data-t="cue"></a>
+  </section>
+
+  <section class="paso" id="carne"><div class="fijo"><h2 data-t="meatQ"></h2><div class="elige" role="group" data-set="meat"></div></div></section>
+  <section class="paso" id="verdura"><div class="fijo"><h2 data-t="vegQ"></h2><div class="elige" role="group" data-set="veg"></div></div></section>
+  <section class="paso" id="salsa"><div class="fijo"><h2 data-t="salsaQ"></h2><div class="elige" role="group" data-set="salsa"></div></div></section>
+  <section class="paso" id="provecho"><div class="fijo"><h2 lang="es">¡Provecho!</h2><p class="linea" id="resumen" role="status"></p><p class="botones"><a class="boton" data-tel data-t="call"></a><a class="boton otro" href="#carne" data-t="again"></a></p></div></section>
+
+  <section id="menu"><h2 data-t="menuT"></h2><div class="carta" id="carta"></div></section>
+
+  <section id="visita">
+    <h2 data-t="visitT"></h2>
+    <div class="mapa" id="mapa"><iframe loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe><p data-t="mapOff"></p></div>
+    <div class="datos">
+      <address><a data-dir><span data-address="0"></span><br><span data-address="1"></span></a><br><a data-tel data-phone></a></address>
+      <div><h3 data-t="hours"></h3><dl id="horario"></dl></div>
+      <p><strong id="google"></strong><br><a data-reviews data-t="readReviews"></a></p>
+      <p class="botones"><a class="boton" data-tel data-t="call"></a><a class="boton otro" data-dir data-t="directions"></a><a class="boton otro" href="https://www.facebook.com/profile.php?id=61561426673513" target="_blank" rel="noopener">Facebook</a></p>
+    </div>
+  </section>
+</main>
+<footer aria-hidden="true"><p class="nombre">D<i class="o"></i>S HERMAN<i class="o"></i>S</p></footer>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
