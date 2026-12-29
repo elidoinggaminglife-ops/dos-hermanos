@@ -32,7 +32,7 @@ let lang = asked === 'es' ? 'es' : 'en', T = TEXTOS[lang];
 function speak(to) {
   lang = to; T = TEXTOS[to]; const i = to === 'es' ? 1 : 0;
   document.documentElement.lang = to; document.title = T.title; $('meta[name=description]').content = T.desc;
-  $('#carta').innerHTML = MENU.map((g) => `<section><h3>${g.t[i]}</h3><ul>${g.items.map((d) => `<li><strong lang="es">${d.n}</strong>${d.price ? `<em>${d.price}</em>` : ''}<span>${d.d[i]}</span></li>`).join('')}</ul></section>`).join('');
+  $('#carta').innerHTML = MENU.map((g) => `<section class="grupo"><img src="${g.foto}" alt="${g.alt[i]}" width="1000" height="860" loading="lazy" decoding="async"><div><h3>${g.t[i]}</h3><ul>${g.items.map((d) => `<li><strong lang="es">${d.n}</strong>${d.price ? `<em>${d.price}</em>` : ''}<span>${d.d[i]}</span></li>`).join('')}</ul></div></section>`).join('');
   $$('[data-t]').forEach((e) => { e.textContent = T[e.dataset.t]; });
   $$('[data-t-label]').forEach((e) => e.setAttribute('aria-label', T[e.dataset.tLabel]));
   $$('.elige').forEach((e) => e.setAttribute('aria-label', T[e.dataset.set + 'Q']));
@@ -73,7 +73,7 @@ function mapa() {
 addEventListener('securitypolicyviolation', (e) => { if (/google/.test(e.blockedURI)) $('#mapa').classList.add('sin'); });
 
 // ---------- scrolling ----------
-const canvas = $('#taco'), fondo = $('#fondo'), steps = $$('.paso'), os = $$('#inicio .o');
+const canvas = $('#taco'), fondo = $('#fondo'), hint = $('.baja'), steps = $$('.paso'), os = $$('#inicio .o');
 const RED = [196, 40, 27], COLORS = [RED, [184, 64, 12], [22, 92, 54], null, [245, 184, 46]], ROJA = [132, 18, 14], VERDE = [79, 107, 14];
 let L = {}, cur = [0, 0, 0, 0, 0], tone = 1, last = 0, asleep = true, slow = 0, dpr = Math.min(devicePixelRatio || 1, 2), W = 0, H = 0;
 function measure() {
@@ -102,6 +102,7 @@ function tick(now) {
   L.tops.forEach((t, i) => { const q = clamp((y - t + v * 0.62) / (v * 0.56)); if (q > 0) { a = COLORS[i]; b = COLORS[i + 1]; p = q; } });
   const rgb = (c) => `rgb(${c.map(Math.round)})`, far = Math.hypot(Math.max(cx, 100 - cx) * W, Math.max(cy, 100 - cy) * H) / 100 + 4, r = far * (still ? +(p > 0.5) : p * p * (3 - 2 * p));
   fondo.style.background = r <= 0 ? rgb(a) : r >= far ? rgb(b) : `radial-gradient(circle at ${cx}% ${cy}%, ${rgb(b)} ${r - 1}px, ${rgb(a)} ${r + 1}px)`;
+  const see = clamp(1 - y / (v * 0.16)); hint.style.opacity = see; hint.style.visibility = see ? '' : 'hidden'; // the hint bows out as soon as it has been followed
   document.body.classList.toggle('claro', y > L.tops[3] - v * 0.36 && y < L.menu - 60);
   if (taco && !taco.lost) {
     const up = Math.max(0, y - (L.menu - v)), gone = up > H * 1.02; canvas.style.visibility = gone ? 'hidden' : ''; canvas.style.transform = up ? `translateY(${-up}px)` : '';
